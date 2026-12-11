@@ -1,0 +1,473 @@
+export const NAV_ITEMS = [
+  { id: 'beranda', label: 'Beranda' },
+  { id: 'tentang-kami', label: 'Tentang Kami' },
+  { id: 'produk', label: 'Produk' },
+  { id: 'tutorial', label: 'Tutorial' },
+  { id: 'dapur', label: 'Dapur' },
+  { id: 'toko', label: 'Toko' },
+  { id: 'kontak', label: 'Kontak' },
+]
+
+export const BRAND_ASSETS = {
+  logo: '/images/logo-mamuri.png',
+  halal: '/images/halal-indonesia.png',
+  aboutKitchen: '/images/about-kitchen.webp',
+  aboutSpices: '/images/about-spices.webp',
+  jarMsg: '/images/jar-msg.webp',
+  jarNonMsg: '/images/jar-non-msg.webp',
+  bumbuAjaibMsg: '/images/bumbu-ajaib-msg.webp',
+  bumbuAjaibNonMsg: '/images/bumbu-ajaib-non-msg.webp',
+  bumbuMarinasi: '/images/bumbu-marinasi.webp',
+  paketUsahaCrispy: '/images/paket-usaha-crispy.webp',
+}
+
+export const ABOUT_SLIDES = [
+  {
+    id: 'kitchen',
+    image: '/images/about-kitchen.webp',
+    label: 'Cerita di Dapur',
+    caption: 'Menemani setiap momen memasak hangat bersama orang tersayang.',
+    objectPosition: 'center 28%',
+  },
+  {
+    id: 'spices',
+    image: '/images/about-spices.webp',
+    label: 'Rempah Pilihan',
+    caption: 'Diracik dari bahan rempah asli untuk cita rasa rumahan yang konsisten.',
+    objectPosition: 'center center',
+  },
+]
+
+const u = (id) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`
+
+export const FOOD_PHOTOS = {
+  friedRice: u('photo-1603133872878-684f208fb84b'),
+  stirFry: u('photo-1512621776951-a57141f2eefd'),
+  soup: u('photo-1547592180-85f173990554'),
+  friedChicken: u('photo-1626082927389-6cd097cdc6ec'),
+  crispyChicken: u('photo-1562967914-608f82629710'),
+  noodles: u('photo-1569718212165-3a8278d5f624'),
+}
+
+/**
+ * 4 Produk Resmi Mamuri — 2 produk pertama adalah 2 Hero Product (transparan PNG cutout)
+ */
+export const PRODUCTS = [
+  {
+    id: 'bumbu-ajaib-msg',
+    isHero: true,
+    name: 'Bumbu Ajaib Dengan MSG',
+    shortName: 'Bumbu Ajaib MSG',
+    heroTitleLine1: 'Bumbu',
+    heroTitleLine2: 'Ajaib',
+    heroVariantLabel: 'Varian Dengan MSG · 195g',
+    heroCopy:
+      'Sudah dimasak matang dan bersertifikat Halal. Cukup 1 sendok makan untuk nasi goreng, tumis sayur, hingga sop keluarga.',
+    miniLabel: 'Dengan MSG · Gurih Mantap',
+    subtitle: 'Bumbu Serbaguna untuk 1001 Masakan',
+    weight: '195 Gram',
+    theme: 'red',
+    cutoutImage: BRAND_ASSETS.jarMsg,
+    image: BRAND_ASSETS.bumbuAjaibMsg,
+    badge: 'Gurih Mantap · Halal',
+    forWho: 'Cocok untuk keluarga penyuka rasa gurih mantap yang ingin masak cepat setiap hari.',
+    desc: 'Bumbu serbaguna yang sudah dimasak matang. Cukup 1 sendok makan untuk nasi goreng, tumis sayur, mi goreng, hingga sop.',
+    highlights: [
+      'Sudah bersertifikat Halal',
+      'Sudah dimasak matang, tinggal tuang dan aduk',
+      'Cocok untuk 1001 masakan rumahan',
+      'Praktis, hemat waktu, dan rasa konsisten',
+    ],
+    dosage: '1–2 sendok makan per masakan',
+    uses: ['Nasi goreng', 'Mi & bihun goreng', 'Tumis sayur & tahu', 'Sop ayam & bakso'],
+    tutorialId: 'tut-msg',
+  },
+  {
+    id: 'bumbu-ajaib-non-msg',
+    isHero: true,
+    name: 'Bumbu Ajaib Non-MSG',
+    shortName: 'Bumbu Ajaib Non-MSG',
+    heroTitleLine1: 'Bumbu',
+    heroTitleLine2: 'Non-MSG',
+    heroVariantLabel: 'Tanpa MSG & Pengawet · 195g',
+    heroCopy:
+      'Gurih alami dari rempah asli pilihan tanpa MSG dan tanpa pengawet buatan. Rendah kalori, Halal, dan ramah untuk anak.',
+    miniLabel: 'Non-MSG · Ramah Anak',
+    subtitle: 'Tanpa MSG & Pengawet Buatan · Ramah Anak',
+    weight: '195 Gram',
+    theme: 'green',
+    cutoutImage: BRAND_ASSETS.jarNonMsg,
+    image: BRAND_ASSETS.bumbuAjaibNonMsg,
+    badge: 'Tanpa MSG · Ramah Anak',
+    forWho: 'Pilihan tenang untuk Bunda yang mencari bumbu sehat tanpa MSG, rendah kalori, dan ramah untuk si kecil.',
+    desc: 'Cita rasa gurih alami dari rempah asli tanpa MSG dan tanpa pengawet buatan. Aman dan nyaman untuk menu harian anak maupun keluarga.',
+    highlights: [
+      'Tanpa MSG & tanpa pengawet buatan',
+      'Rendah kalori & ramah untuk anak',
+      'Sudah bersertifikat Halal',
+      'Praktis untuk berbagai masakan sehari-hari',
+    ],
+    dosage: '1–2 sendok makan (sesuai porsi)',
+    uses: ['Menu harian anak', 'Sop sayur sehat', 'Tumis brokoli & tahu', 'Nasi goreng gurih alami'],
+    tutorialId: 'tut-non-msg',
+  },
+  {
+    id: 'bumbu-marinasi',
+    isHero: false,
+    name: 'Bumbu Marinasi Mamuri',
+    shortName: 'Bumbu Marinasi',
+    subtitle: 'Marinasi Serbaguna Ayam, Steak & Ikan',
+    weight: '200 Gram',
+    theme: 'warm',
+    image: BRAND_ASSETS.bumbuMarinasi,
+    badge: 'Meresap Cepat · Halal',
+    forWho: 'Ideal untuk menyiapkan stok lauk ayam, ikan, tahu, atau tempe di kulkas agar tinggal goreng atau panggang.',
+    desc: 'Bumbu marinasi premium dengan rempah lebih terasa untuk ayam goreng, ayam bakar, steak, hingga ikan ala restoran.',
+    highlights: [
+      'Takaran hemat: 2 sdm (20g) untuk 1 ekor ayam',
+      'Cepat meresap dengan aroma rempah terasa',
+      'Bonus E-course Masak Mudah & grup diskusi',
+      'Sudah bersertifikat Halal Indonesia',
+    ],
+    dosage: '2 sendok makan (20g) untuk 1 ekor ayam',
+    uses: ['Ayam goreng & bakar', 'Steak & ikan goreng', 'Tahu & tempe gurih', 'Stok lauk kulkas'],
+    tutorialId: 'tut-marinasi',
+  },
+  {
+    id: 'tepung-crispy',
+    isHero: false,
+    name: 'Tepung Crispy & Paket Usaha',
+    shortName: 'Tepung Crispy',
+    subtitle: 'Tepung Pelapis Renyah 1 Kg & Paket Usaha',
+    weight: '1 Kg / Paket Usaha',
+    theme: 'amber',
+    image: BRAND_ASSETS.paketUsahaCrispy,
+    badge: 'Renyah Tahan Lama',
+    forWho: 'Cocok untuk bikin ayam crispy kesukaan anak di rumah sekaligus peluang usaha ayam crispy dari nol.',
+    desc: 'Tepung pelapis berbumbu yang menghasilkan kulit keriting renyah. Tersedia juga Paket Usaha (5 Pack Tepung Crispy + 1 Pack Bumbu Marinasi).',
+    highlights: [
+      'Tekstur keriting renyah lebih tahan lama',
+      'Tersedia Paket Usaha lengkap siap mulai',
+      'Bonus video tutorial & desain promosi siap pakai',
+      'Harga spesial untuk pemesanan berikutnya',
+    ],
+    dosage: 'Untuk baluran basah & kering (±20–25 potong/kg)',
+    uses: ['Ayam goreng crispy', 'Ayam geprek usaha', 'Jamur & tahu crispy', 'Camilan sore keluarga'],
+    tutorialId: 'tut-crispy',
+  },
+]
+
+export const BRAND_VALUES = [
+  {
+    title: 'Sudah Dimasak Matang',
+    desc: 'Bumbu Ajaib Mamuri ditumis hingga matang sempurna sehingga harum, tidak langu, dan langsung siap pakai.',
+  },
+  {
+    title: 'Tersedia MSG & Non-MSG',
+    desc: 'Bunda bebas memilih Toples Merah untuk gurih mantap atau Toples Hijau tanpa MSG yang ramah untuk anak.',
+  },
+  {
+    title: 'Bersertifikat Halal',
+    desc: 'Diracik dari rempah pilihan yang aman, higienis, dan telah bersertifikat Halal untuk ketenangan keluarga.',
+  },
+]
+
+export const FOR_WHOM = [
+  {
+    title: 'Ibu Rumah Tangga',
+    desc: 'Menyiapkan sarapan, bekal, hingga makan malam jadi jauh lebih singkat dengan rasa yang selalu pas.',
+  },
+  {
+    title: 'Ibu dengan Anak Kecil',
+    desc: 'Varian Hijau Non-MSG bebas pengawet buatan dan rendah kalori sehingga aman untuk menu harian anak.',
+  },
+  {
+    title: 'Ibu Bekerja',
+    desc: 'Pulang beraktivitas tetap bisa menyajikan hidangan rumahan hangat dalam 5 hingga 10 menit.',
+  },
+  {
+    title: 'Usaha Kuliner Rumahan',
+    desc: 'Tersedia Bumbu Marinasi dan Paket Usaha Ayam Crispy lengkap dengan panduan dan materi promosi.',
+  },
+]
+
+export const TUTORIALS = [
+  {
+    id: 'tut-msg',
+    productId: 'bumbu-ajaib-msg',
+    shortTab: 'Bumbu Ajaib MSG',
+    productName: 'Bumbu Ajaib Dengan MSG (195g)',
+    theme: 'red',
+    image: BRAND_ASSETS.jarMsg,
+    isCutout: true,
+    time: '5 – 10 Menit',
+    ratio: '1–2 sdm per masakan',
+    steps: [
+      'Panaskan sedikit minyak di wajan dengan api sedang, masukkan telur atau lauk isian.',
+      'Tambahkan 1–2 sendok makan Bumbu Ajaib Merah, aduk sekitar 15 detik hingga harum.',
+      'Masukkan nasi, mi, atau sayuran pilihan Bunda, lalu aduk rata hingga matang.',
+      'Untuk sop atau kuah, masukkan langsung 1–2 sdm bumbu ke air mendidih bersama ayam dan sayur.',
+    ],
+    tip: 'Gunakan sendok kering dan bersih setiap mengambil bumbu, lalu simpan di tempat sejuk dan tertutup rapat.',
+  },
+  {
+    id: 'tut-non-msg',
+    productId: 'bumbu-ajaib-non-msg',
+    shortTab: 'Bumbu Ajaib Non-MSG',
+    productName: 'Bumbu Ajaib Non-MSG (195g)',
+    theme: 'green',
+    image: BRAND_ASSETS.jarNonMsg,
+    isCutout: true,
+    time: '5 – 10 Menit',
+    ratio: '1/2 – 1 sdm (sesuaikan usia anak)',
+    steps: [
+      'Siapkan bahan segar seperti wortel, brokoli, tahu, telur, atau potongan daging.',
+      'Tumis 1/2 hingga 1 sendok makan Bumbu Ajaib Hijau (Non-MSG) dengan sedikit minyak atau mentega.',
+      'Masukkan bahan masakan dan sedikit air matang agar empuk serta bumbunya meresap lembut.',
+      'Aduk rata sampai matang. Sajian gurih alami tanpa MSG siap dinikmati anak dan keluarga.',
+    ],
+    tip: 'Untuk menu anak kecil, mulai dari 1/2 sendok teh terlebih dahulu lalu cicipi agar rasanya pas.',
+  },
+  {
+    id: 'tut-marinasi',
+    productId: 'bumbu-marinasi',
+    shortTab: 'Bumbu Marinasi',
+    productName: 'Bumbu Marinasi Mamuri (200g)',
+    theme: 'warm',
+    image: BRAND_ASSETS.bumbuMarinasi,
+    isCutout: false,
+    time: '30 Menit Marinasi',
+    ratio: '2 sdm (20g) untuk 1 ekor ayam',
+    steps: [
+      'Cuci bersih 1 ekor ayam potong (atau ikan/tahu/tempe), lalu tiriskan airnya.',
+      'Campurkan 2 sendok makan Bumbu Marinasi Mamuri dengan sedikit air matang.',
+      'Balur rata ke seluruh daging sambil dipijat ringan, lalu diamkan minimal 30 menit di kulkas.',
+      'Siap langsung digoreng, dibakar, atau disimpan di freezer sebagai stok lauk mingguan.',
+    ],
+    tip: 'Diamkan semalaman di chiller kulkas agar aroma rempahnya meresap maksimal sampai ke tulang.',
+  },
+  {
+    id: 'tut-crispy',
+    productId: 'tepung-crispy',
+    shortTab: 'Tepung Crispy',
+    productName: 'Tepung Crispy Mamuri (1 Kg)',
+    theme: 'amber',
+    image: BRAND_ASSETS.paketUsahaCrispy,
+    isCutout: false,
+    time: '15 Menit',
+    ratio: 'Celup basah + balur kering 2 kali',
+    steps: [
+      'Gunakan ayam yang sudah dimarinasi dengan Bumbu Marinasi Mamuri agar gurih hingga ke dalam.',
+      'Siapkan wadah tepung kering dan wadah air dingin untuk celupan tipis.',
+      'Balur ayam ke tepung kering, celup sebentar ke air dingin, lalu balur lagi ke tepung kering sambil dicubit ringan.',
+      'Goreng dalam minyak panas terendam dengan api sedang sampai kuning keemasan dan renyah.',
+    ],
+    tip: 'Jangan menekan tepung terlalu padat agar kulit keritingnya mekar rapi saat digoreng.',
+  },
+]
+
+export const RECIPES = [
+  {
+    id: 'nasi-goreng-bunda',
+    category: 'Sarapan',
+    title: 'Nasi Goreng Praktis 5 Menit',
+    productName: 'Bumbu Ajaib MSG',
+    productTheme: 'red',
+    time: '5 Menit',
+    servings: '2 Porsi',
+    image: FOOD_PHOTOS.friedRice,
+    summary: 'Sarapan hangat sebelum berangkat sekolah — cukup 1 sendok Bumbu Ajaib Merah.',
+    ingredients: [
+      '2 piring nasi putih dingin',
+      '1 sdm Bumbu Ajaib Mamuri (MSG / Non-MSG)',
+      '2 butir telur ayam',
+      '4 buah bakso atau sosis, iris tipis',
+      '1 sdm kecap manis (sesuai selera)',
+      'Kerupuk & irisan timun pelengkap',
+    ],
+    steps: [
+      'Panaskan sedikit minyak, orak-arik telur lalu masukkan irisan bakso.',
+      'Masukkan 1 sdm Bumbu Ajaib Mamuri, aduk sebentar sampai wangi.',
+      'Masukkan nasi putih dan kecap manis, aduk rata dengan api sedang-besar.',
+      'Angkat dan sajikan hangat untuk sarapan keluarga.',
+    ],
+  },
+  {
+    id: 'sop-sehat-anak',
+    category: 'Makan Malam',
+    title: 'Sop Ayam Sayur Ramah Anak',
+    productName: 'Bumbu Ajaib Non-MSG',
+    productTheme: 'green',
+    time: '15 Menit',
+    servings: '3 Porsi',
+    image: FOOD_PHOTOS.soup,
+    summary: 'Kuah kaldu bening gurih alami tanpa MSG, hangat dan disukai anak-anak.',
+    ingredients: [
+      '250g dada ayam potong dadu',
+      '1 buah wortel & 1 buah kentang potong kotak',
+      '1 sdm Bumbu Ajaib Non-MSG (Toples Hijau)',
+      '750 ml air bersih',
+      'Daun bawang & seledri secukupnya',
+    ],
+    steps: [
+      'Rebus daging ayam sampai empuk dan kaldunya harum.',
+      'Masukkan potongan wortel dan kentang, masak hingga setengah lunak.',
+      'Tambahkan 1 sdm Bumbu Ajaib Non-MSG Mamuri, aduk perlahan hingga mendidih.',
+      'Taburkan daun bawang dan seledri, matikan api, sajikan hangat.',
+    ],
+  },
+  {
+    id: 'tumis-pakcoy-tahu',
+    category: 'Makan Siang',
+    title: 'Tumis Pakcoy & Tahu Gurih',
+    productName: 'Bumbu Ajaib Non-MSG',
+    productTheme: 'green',
+    time: '8 Menit',
+    servings: '2–3 Porsi',
+    image: FOOD_PHOTOS.stirFry,
+    summary: 'Sayuran segar tetap hijau renyah tanpa repot mengiris bawang di siang hari.',
+    ingredients: [
+      '2 ikat pakcoy segar, cuci bersih',
+      '1 kotak tahu putih, potong dadu & goreng sebentar',
+      '1 sdm Bumbu Ajaib Mamuri (MSG / Non-MSG)',
+      '5 sdm air matang',
+      '1 sdm minyak goreng',
+    ],
+    steps: [
+      'Panaskan minyak lalu tumis Bumbu Ajaib Mamuri sekitar 10 detik.',
+      'Tuang sedikit air dan masukkan tahu goreng agar bumbu meresap.',
+      'Masukkan pakcoy, aduk cepat 1–2 menit supaya tetap segar.',
+      'Angkat dan sajikan langsung dengan nasi hangat.',
+    ],
+  },
+  {
+    id: 'ayam-goreng-marinasi',
+    category: 'Lauk & Camilan',
+    title: 'Ayam Goreng Marinasi Rempah',
+    productName: 'Bumbu Marinasi',
+    productTheme: 'warm',
+    time: '30 Menit',
+    servings: '1 Ekor Ayam',
+    image: FOOD_PHOTOS.friedChicken,
+    summary: 'Stok lauk favorit di kulkas — gurih meresap sampai ke tulang tanpa perlu diungkep lama.',
+    ingredients: [
+      '1 ekor ayam potong sesuai selera',
+      '2 sdm (20g) Bumbu Marinasi Mamuri',
+      '3 sdm air matang',
+      'Minyak goreng secukupnya',
+    ],
+    steps: [
+      'Cuci bersih dan tiriskan potongan ayam.',
+      'Balur rata dengan Bumbu Marinasi Mamuri dan sedikit air matang.',
+      'Diamkan minimal 30 menit di dalam kulkas agar meresap.',
+      'Goreng dengan api sedang sampai kuning kecokelatan dan matang merata.',
+    ],
+  },
+  {
+    id: 'ayam-crispy-rumahan',
+    category: 'Lauk & Camilan',
+    title: 'Ayam Goreng Crispy Keriting',
+    productName: 'Tepung Crispy',
+    productTheme: 'amber',
+    time: '20 Menit',
+    servings: '4 Porsi',
+    image: FOOD_PHOTOS.crispyChicken,
+    summary: 'Renyah ala restoran favorit si kecil, dibuat sendiri lebih hemat dan higienis.',
+    ingredients: [
+      '500g potongan ayam yang sudah dimarinasi',
+      '250g Tepung Crispy Mamuri',
+      'Air dingin secukupnya untuk celupan',
+      'Minyak goreng untuk deep-fry',
+    ],
+    steps: [
+      'Masukkan potongan ayam marinasi ke Tepung Crispy kering, aduk ringan.',
+      'Celupkan sebentar ke air dingin, lalu masukkan kembali ke Tepung Crispy kering.',
+      'Cubit-cubit ringan agar terbentuk lapisan keriting, lalu kibaskan kelebihan tepung.',
+      'Goreng dalam minyak panas hingga keemasan dan kriuk tahan lama.',
+    ],
+  },
+  {
+    id: 'mi-goreng-rumahan',
+    category: 'Sarapan',
+    title: 'Mi Goreng Rumahan',
+    productName: 'Bumbu Ajaib MSG',
+    productTheme: 'red',
+    time: '10 Menit',
+    servings: '2 Porsi',
+    image: FOOD_PHOTOS.noodles,
+    summary: 'Cukup rebus mi, tambahkan sayur dan 1 sendok Bumbu Ajaib Merah — wangi dan gurih.',
+    ingredients: [
+      '2 keping mi telur, rebus & tiriskan',
+      '1 sdm Bumbu Ajaib Dengan MSG',
+      '1 butir telur & segenggam sawi hijau / kol',
+      '2 sdm kecap manis',
+    ],
+    steps: [
+      'Tumis telur orak-arik dan sayuran sebentar di wajan panas.',
+      'Masukkan 1 sdm Bumbu Ajaib MSG, aduk rata hingga wangi.',
+      'Masukkan mi rebus dan kecap manis, aduk cepat sampai bumbu tercampur rata.',
+      'Sajikan hangat dengan taburan bawang goreng.',
+    ],
+  },
+]
+
+export const STORES = [
+  {
+    id: 'whatsapp',
+    name: 'WhatsApp Admin Mamuri',
+    tag: 'Paling Praktis',
+    featured: true,
+    desc: 'Cukup chat langsung ke +62 822-2777-6521, sebutkan produk yang diinginkan (Merah, Hijau, Marinasi, atau Paket Crispy), admin kami bantu hingga pengiriman.',
+    cta: 'Pesan Lewat WhatsApp',
+    href: 'https://wa.me/6282227776521?text=Halo%20Admin%20Mamuri%2C%20saya%20ingin%20pesan%20produk%20Mamuri.',
+  },
+  {
+    id: 'shopee',
+    name: 'Shopee Official',
+    tag: 'Gratis Ongkir & COD',
+    featured: false,
+    desc: 'Belanja produk asli Mamuri di Shopee resmi @mamuri_store dengan promo gratis ongkir, COD bayar di tempat, dan paket hemat.',
+    cta: 'Buka Shopee',
+    href: 'https://shopee.co.id/mamuri_store',
+  },
+  {
+    id: 'tokopedia',
+    name: 'Tokopedia Official',
+    tag: 'Pengiriman Cepat',
+    featured: false,
+    desc: 'Belanja di Tokopedia resmi Mamuri Store dengan pengiriman instan maupun reguler ke seluruh Indonesia dalam kemasan tersegel rapi.',
+    cta: 'Buka Tokopedia',
+    href: 'https://www.tokopedia.com/mamuristore',
+  },
+]
+
+export const MEMBER_AREA = {
+  href: 'https://member.mamuri.id/',
+  label: 'member.mamuri.id',
+  benefits: [
+    {
+      title: 'E-course Masak Mudah',
+      desc: 'Akses materi dan video masak eksklusif yang hanya tersedia untuk member.',
+    },
+    {
+      title: 'Promo Khusus Member',
+      desc: 'Dapatkan penawaran dan harga spesial untuk pembelian ulang produk Mamuri.',
+    },
+    {
+      title: 'Info & Resep Terbaru',
+      desc: 'Jadi yang pertama tahu produk baru, resep pilihan, dan kabar dari Mamuri.',
+    },
+  ],
+}
+
+export const CONTACT_INFO = {
+  whatsappNumber: '+62 822-2777-6521',
+  whatsappHref: 'https://wa.me/6282227776521',
+  email: 'Mamuriofficial@gmail.com',
+  hours: 'Senin – Sabtu · 08.00 – 17.00 WIB',
+  address: 'Didistribusikan oleh Master Mulia Mandiri · Indonesia',
+  instagramHref: 'https://www.instagram.com/mamuri.official/',
+  tiktokHref: 'https://www.tiktok.com/@mamuri.official',
+  youtubeHref: 'https://www.youtube.com/@mamuri.official',
+}

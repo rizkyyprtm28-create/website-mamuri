@@ -1,0 +1,144 @@
+[
+  {
+    "id": "nasi-goreng-bunda",
+    "category": "Sarapan",
+    "title": "Nasi Goreng Praktis 5 Menit",
+    "productName": "Bumbu Ajaib MSG",
+    "productTheme": "red",
+    "time": "5 Menit",
+    "servings": "2 Porsi",
+    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80",
+    "summary": "Sarapan hangat sebelum berangkat sekolah — cukup 1 sendok Bumbu Ajaib Merah.",
+    "ingredients": [
+      "2 piring nasi putih dingin",
+      "1 sdm Bumbu Ajaib Mamuri (MSG / Non-MSG)",
+      "2 butir telur ayam",
+      "4 buah bakso atau sosis, iris tipis",
+      "1 sdm kecap manis (sesuai selera)",
+      "Kerupuk & irisan timun pelengkap"
+    ],
+    "steps": [
+      "Panaskan sedikit minyak, orak-arik telur lalu masukkan irisan bakso.",
+      "Masukkan 1 sdm Bumbu Ajaib Mamuri, aduk sebentar sampai wangi.",
+      "Masukkan nasi putih dan kecap manis, aduk rata dengan api sedang-besar.",
+      "Angkat dan sajikan hangat untuk sarapan keluarga."
+    ]
+  },
+  {
+    "id": "sop-sehat-anak",
+    "category": "Makan Malam",
+    "title": "Sop Ayam Sayur Ramah Anak",
+    "productName": "Bumbu Ajaib Non-MSG",
+    "productTheme": "green",
+    "time": "15 Menit",
+    "servings": "3 Porsi",
+    "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80",
+    "summary": "Kuah kaldu bening gurih alami tanpa MSG, hangat dan disukai anak-anak.",
+    "ingredients": [
+      "250g dada ayam potong dadu",
+      "1 buah wortel & 1 buah kentang potong kotak",
+      "1 sdm Bumbu Ajaib Non-MSG (Toples Hijau)",
+      "750 ml air bersih",
+      "Daun bawang & seledri secukupnya"
+    ],
+    "steps": [
+      "Rebus daging ayam sampai empuk dan kaldunya harum.",
+      "Masukkan potongan wortel dan kentang, masak hingga setengah lunak.",
+      "Tambahkan 1 sdm Bumbu Ajaib Non-MSG Mamuri, aduk perlahan hingga mendidih.",
+      "Taburkan daun bawang dan seledri, matikan api, sajikan hangat."
+    ]
+  },
+  {
+    "id": "tumis-pakcoy-tahu",
+    "category": "Makan Siang",
+    "title": "Tumis Pakcoy & Tahu Gurih",
+    "productName": "Bumbu Ajaib Non-MSG",
+    "productTheme": "green",
+    "time": "8 Menit",
+    "servings": "2–3 Porsi",
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80",
+    "summary": "Sayuran segar tetap hijau renyah tanpa repot mengiris bawang di siang hari.",
+    "ingredients": [
+      "2 ikat pakcoy segar, cuci bersih",
+      "1 kotak tahu putih, potong dadu & goreng sebentar",
+      "1 sdm Bumbu Ajaib Mamuri (MSG / Non-MSG)",
+      "5 sdm air matang",
+      "1 sdm minyak goreng"
+    ],
+    "steps": [
+      "Panaskan minyak lalu tumis Bumbu Ajaib Mamuri sekitar 10 detik.",
+      "Tuang sedikit air dan masukkan tahu goreng agar bumbu meresap.",
+      "Masukkan pakcoy, aduk cepat 1–2 menit supaya tetap segar.",
+      "Angkat dan sajikan langsung dengan nasi hangat."
+    ]
+  },
+  {
+    "id": "ayam-goreng-marinasi",
+    "category": "Lauk & Camilan",
+    "title": "Ayam Goreng Marinasi Rempah",
+    "productName": "Bumbu Marinasi",
+    "productTheme": "warm",
+    "time": "30 Menit",
+    "servings": "1 Ekor Ayam",
+    "image": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=900&q=80",
+    "summary": "Stok lauk favorit di kulkas — gurih meresap sampai ke tulang tanpa perlu diungkep lama.",
+    "ingredients": [
+      "1 ekor ayam potong sesuai selera",
+      "2 sdm (20g) Bumbu Marinasi Mamuri",
+      "3 sdm air matang",
+      "Minyak goreng secukupnya"
+    ],
+    "steps": [
+      "Cuci bersih dan tiriskan potongan ayam.",
+      "Balur rata dengan Bumbu Marinasi Mamuri dan sedikit air matang.",
+      "Diamkan minimal 30 menit di dalam kulkas agar meresap.",
+      "Goreng dengan api sedang sampai kuning kecokelatan dan matang merata."
+    ]
+  },
+  {
+    "id": "ayam-crispy-rumahan",
+    "category": "Lauk & Camilan",
+    "title": "Ayam Goreng Crispy Keriting",
+    "productName": "Tepung Crispy",
+    "productTheme": "amber",
+    "time": "20 Menit",
+    "servings": "4 Porsi",
+    "image": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=80",
+    "summary": "Renyah ala restoran favorit si kecil, dibuat sendiri lebih hemat dan higienis.",
+    "ingredients": [
+      "500g potongan ayam yang sudah dimarinasi",
+      "250g Tepung Crispy Mamuri",
+      "Air dingin secukupnya untuk celupan",
+      "Minyak goreng untuk deep-fry"
+    ],
+    "steps": [
+      "Masukkan potongan ayam marinasi ke Tepung Crispy kering, aduk ringan.",
+      "Celupkan sebentar ke air dingin, lalu masukkan kembali ke Tepung Crispy kering.",
+      "Cubit-cubit ringan agar terbentuk lapisan keriting, lalu kibaskan kelebihan tepung.",
+      "Goreng dalam minyak panas hingga keemasan dan kriuk tahan lama."
+    ]
+  },
+  {
+    "id": "mi-goreng-rumahan",
+    "category": "Sarapan",
+    "title": "Mi Goreng Rumahan",
+    "productName": "Bumbu Ajaib MSG",
+    "productTheme": "red",
+    "time": "10 Menit",
+    "servings": "2 Porsi",
+    "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80",
+    "summary": "Cukup rebus mi, tambahkan sayur dan 1 sendok Bumbu Ajaib Merah — wangi dan gurih.",
+    "ingredients": [
+      "2 keping mi telur, rebus & tiriskan",
+      "1 sdm Bumbu Ajaib Dengan MSG",
+      "1 butir telur & segenggam sawi hijau / kol",
+      "2 sdm kecap manis"
+    ],
+    "steps": [
+      "Tumis telur orak-arik dan sayuran sebentar di wajan panas.",
+      "Masukkan 1 sdm Bumbu Ajaib MSG, aduk rata hingga wangi.",
+      "Masukkan mi rebus dan kecap manis, aduk cepat sampai bumbu tercampur rata.",
+      "Sajikan hangat dengan taburan bawang goreng."
+    ]
+  }
+]

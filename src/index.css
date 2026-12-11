@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mamuri: #C4122B;
+  --color-mamuri-deep: #950C1F;
+  --color-mamuri-bright: #E12737;
+  --color-mamuri-tint: #FDF4F3;
+  --color-herbal: #287D22;
+  --color-herbal-tint: #F2FAF2;
+  --color-ink: #1A1615;
+  --color-ink-soft: #635B59;
+  --color-line: #ECE7E6;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(196, 18, 43, 0.14);
+  color: #950c1f;
+}
+
+/* Signature restrained Mamuri red gradient */
+.bg-mamuri-gradient {
+  background: linear-gradient(135deg, #a60d23 0%, #c4122b 52%, #e2303e 100%);
+}
+
+/* Primary & Secondary Minimalist Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.8rem 1.65rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #a80d23 0%, #c4122b 55%, #df2c3b 100%);
+  box-shadow: 0 10px 24px -10px rgba(196, 18, 43, 0.52);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 14px 28px -10px rgba(196, 18, 43, 0.62);
+  filter: brightness(1.04);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.78rem 1.55rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(26, 22, 21, 0.16);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--color-mamuri);
+  color: var(--color-mamuri);
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Smooth page & modal entrance */
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-page-fade {
+  animation: pageFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-rise {
+  animation: modalRise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-progress {
+  transform-origin: left center;
+  animation: heroProgress 6s linear forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-fade,
+  .animate-modal-rise,
+  .animate-hero-progress {
+    animation: none !important;
+  }
+}
