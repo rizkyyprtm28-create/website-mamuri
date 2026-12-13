@@ -21,7 +21,7 @@ const COMMITMENTS = [
   },
 ]
 
-export default function About({ onNavigate }) {
+export default function About() {
   const [slideIdx, setSlideIdx] = useState(0)
   const [paused, setPaused] = useState(false)
   const touchX = useRef(null)
@@ -239,6 +239,8 @@ export default function About({ onNavigate }) {
               <img
                 src={BRAND_ASSETS.halal}
                 alt="Logo Halal Indonesia"
+                loading="lazy"
+                decoding="async"
                 className="h-28 w-auto object-contain sm:h-32"
               />
               <div className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#F7F1FA] px-3.5 py-1 text-xs font-semibold text-[#5B216E]">
@@ -301,7 +303,6 @@ export default function About({ onNavigate }) {
         primaryTarget="produk"
         secondaryLabel="Lihat Tutorial"
         secondaryTarget="tutorial"
-        onNavigate={onNavigate}
       />
     </div>
   )

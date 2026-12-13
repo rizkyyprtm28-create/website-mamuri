@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react'
 import { CONTACT_INFO, PRODUCTS } from '../data'
+import { getPagePath } from '../utils/routes'
+import { ProductDetailModal } from './Products'
 
-export default function Hero({ onNavigate, onOpenProduct }) {
+export default function Hero() {
   const heroProducts = PRODUCTS.filter((p) => p.isHero)
   const [activeIdx, setActiveIdx] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [selectedProductId, setSelectedProductId] = useState(null)
   const touchStartX = useRef(null)
   const total = heroProducts.length
+  const selectedProduct = PRODUCTS.find((p) => p.id === selectedProductId)
 
   const goTo = useCallback(
     (idx) => {
@@ -58,14 +62,13 @@ export default function Hero({ onNavigate, onOpenProduct }) {
           </p>
 
           <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:items-center">
-            <button
-              type="button"
-              onClick={() => onNavigate('produk')}
+            <a
+              href={getPagePath('produk')}
               className="btn-primary min-h-[48px] px-7 py-3.5 text-sm"
             >
               Jelajahi Produk
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </a>
             <button
               type="button"
               onClick={scrollToHeroProduct}
@@ -158,7 +161,7 @@ export default function Hero({ onNavigate, onOpenProduct }) {
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <button
                   type="button"
-                  onClick={() => onOpenProduct(current.id)}
+                  onClick={() => setSelectedProductId(current.id)}
                   className="btn-outline bg-white/85 px-6 py-2.5 text-sm backdrop-blur-sm"
                 >
                   Detail &amp; Takaran
@@ -190,7 +193,7 @@ export default function Hero({ onNavigate, onOpenProduct }) {
                     <button
                       key={product.id}
                       type="button"
-                      onClick={() => onOpenProduct(product.id)}
+                      onClick={() => setSelectedProductId(product.id)}
                       aria-label={`Lihat detail ${product.name}`}
                       tabIndex={isActive ? 0 : -1}
                       className="absolute inset-0 flex items-center justify-center focus:outline-none"
@@ -259,13 +262,12 @@ export default function Hero({ onNavigate, onOpenProduct }) {
                   <span>Pesan Sekarang</span>
                 </a>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate('produk')}
-                  className="mt-2.5 w-full py-1.5 text-center text-xs font-semibold text-ink-soft transition-colors hover:text-ink"
+                <a
+                  href={getPagePath('produk')}
+                  className="mt-2.5 block w-full py-1.5 text-center text-xs font-semibold text-ink-soft transition-colors hover:text-ink"
                 >
                   Jelajahi 4 produk Mamuri →
-                </button>
+                </a>
               </div>
 
               {/* Clean Variant Switcher + Smooth Auto-Slide Progress (>= 44px mobile tap targets) */}
@@ -366,27 +368,32 @@ export default function Hero({ onNavigate, onOpenProduct }) {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-5">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('tentang-kami')}
+                <a
+                  href={getPagePath('tentang-kami')}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-mamuri transition-opacity hover:opacity-80"
                 >
                   Selengkapnya tentang Mamuri
                   <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('produk')}
+                </a>
+                <a
+                  href={getPagePath('produk')}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-mamuri"
                 >
                   Jelajahi Produk
                   <ArrowRight className="h-4 w-4" />
-                </button>
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {selectedProduct && (
+        <ProductDetailModal
+          product={selectedProduct}
+          onClose={() => setSelectedProductId(null)}
+        />
+      )}
     </div>
   )
 }

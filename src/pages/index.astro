@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Hero from '../components/Hero.jsx'
+import MemberArea from '../components/MemberArea.jsx'
+---
+
+<Layout
+  title="Mamuri — Masak Mudah Setiap Hari"
+  description="Mamuri menghadirkan Bumbu Ajaib MSG & Non-MSG, Bumbu Marinasi, dan Tepung Crispy bersertifikat Halal untuk masakan rumahan praktis dan lezat setiap hari."
+  activePage="beranda"
+  preloadHero={true}
+>
+  <Hero client:load />
+  <MemberArea />
+</Layout>

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   ArrowDown,
   ArrowLeft,
@@ -24,14 +24,17 @@ import { BRAND_ASSETS } from '../data'
 import {
   compressImageFile,
   isAdminAuthenticated,
+  loadRecipes,
   PRODUCT_OPTIONS,
   RECIPE_CATEGORIES,
   resetDefaultRecipes,
+  saveRecipes,
   setAdminAuthenticated,
   slugifyRecipeId,
   updateAdminPasscode,
   verifyAdminCredentials,
 } from '../utils/recipeStore'
+import { navigateToPage } from '../utils/routes'
 
 const EMPTY_FORM = {
   id: '',
@@ -180,8 +183,9 @@ function AdminLogin({ onSuccess, onBack }) {
   )
 }
 
-export default function AdminCms({ recipes, onUpdateRecipes, onNavigate }) {
-  const [authed, setAuthed] = useState(isAdminAuthenticated)
+export default function AdminCms({ initialRecipes = [] }) {
+  const [recipes, setRecipes] = useState(initialRecipes)
+  const [authed, setAuthed] = useState(false)
   const [search, setSearch] = useState('')
   const [filterCat, setFilterCat] = useState('Semua')
   const [editing, setEditing] = useState(null) // null | form object
@@ -193,6 +197,23 @@ export default function AdminCms({ recipes, onUpdateRecipes, onNavigate }) {
   const [uploadingImg, setUploadingImg] = useState(false)
   const importInputRef = useRef(null)
   const photoInputRef = useRef(null)
+
+  useEffect(() => {
+    setAuthed(isAdminAuthenticated())
+    setRecipes(loadRecipes())
+  }, [])
+
+  const onNavigate = useCallback((pageId) => {
+    navigateToPage(pageId)
+  }, [])
+
+  const onUpdateRecipes = useCallback((nextRecipes) => {
+    const result = saveRecipes(nextRecipes)
+    if (result.ok) {
+      setRecipes(nextRecipes)
+    }
+    return result
+  }, [])
 
   const notify = (msg) => {
     setToast(msg)

@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { getPagePath } from '../utils/routes'
 
 /**
  * Clean, quiet editorial page header (white canvas + soft warm crimson top wash).
@@ -25,29 +26,21 @@ export function PageBanner({ title, subtitle }) {
 /**
  * Subtle, calm bottom next-page link bar (no heavy red banners).
  */
-export function NextStepBar({ text, primaryLabel, primaryTarget, secondaryLabel, secondaryTarget, onNavigate }) {
+export function NextStepBar({ text, primaryLabel, primaryTarget, secondaryLabel, secondaryTarget }) {
   return (
     <div className="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-neutral-200/80 bg-[#FAFAFA] px-6 py-6 sm:flex-row sm:items-center sm:px-8">
         <p className="text-base font-semibold text-ink">{text}</p>
         <div className="flex flex-wrap items-center gap-3">
           {secondaryLabel && (
-            <button
-              type="button"
-              onClick={() => onNavigate(secondaryTarget)}
-              className="btn-outline py-2.5 text-sm"
-            >
+            <a href={getPagePath(secondaryTarget)} className="btn-outline py-2.5 text-sm">
               {secondaryLabel}
-            </button>
+            </a>
           )}
-          <button
-            type="button"
-            onClick={() => onNavigate(primaryTarget)}
-            className="btn-primary py-2.5 text-sm"
-          >
+          <a href={getPagePath(primaryTarget)} className="btn-primary py-2.5 text-sm">
             {primaryLabel}
             <ArrowRight className="h-4 w-4" />
-          </button>
+          </a>
         </div>
       </div>
     </div>

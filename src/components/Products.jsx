@@ -1,11 +1,12 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowRight, BookOpen, Check, X } from 'lucide-react'
 import { WhatsAppIcon } from './SocialIcons'
 import { NextStepBar, PageBanner } from './PageHeader'
 import { CONTACT_INFO, PRODUCTS } from '../data'
+import { getPagePath } from '../utils/routes'
 
-export function ProductDetailModal({ product, onClose, onJumpTutorial }) {
+export function ProductDetailModal({ product, onClose }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose()
     document.addEventListener('keydown', onKey)
@@ -117,17 +118,14 @@ export function ProductDetailModal({ product, onClose, onJumpTutorial }) {
                 <WhatsAppIcon className="h-4 w-4" />
                 Pesan via WhatsApp
               </a>
-              <button
-                type="button"
-                onClick={() => {
-                  onClose()
-                  onJumpTutorial(product.tutorialId)
-                }}
+              <a
+                href={`${getPagePath('tutorial')}?tab=${encodeURIComponent(product.tutorialId)}`}
+                onClick={onClose}
                 className="btn-outline min-h-[46px] flex-1 py-3 text-sm"
               >
                 <BookOpen className="h-4 w-4" />
                 Cara Pakai
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -137,7 +135,10 @@ export function ProductDetailModal({ product, onClose, onJumpTutorial }) {
   )
 }
 
-export default function Products({ onNavigate, onOpenProduct }) {
+export default function Products() {
+  const [selectedProductId, setSelectedProductId] = useState(null)
+  const selectedProduct = PRODUCTS.find((p) => p.id === selectedProductId)
+
   return (
     <div className="animate-page-fade bg-white pb-14">
       <PageBanner
@@ -163,7 +164,7 @@ export default function Products({ onNavigate, onOpenProduct }) {
                 {/* Clean Studio Product Stage */}
                 <button
                   type="button"
-                  onClick={() => onOpenProduct(p.id)}
+                  onClick={() => setSelectedProductId(p.id)}
                   className={`flex items-center justify-center p-6 focus:outline-none sm:w-[44%] sm:shrink-0 ${
                     isGreen
                       ? 'bg-gradient-to-b from-[#F3FAF3] to-[#FAFAFA]'
@@ -173,6 +174,8 @@ export default function Products({ onNavigate, onOpenProduct }) {
                   <img
                     src={hasCutout ? p.cutoutImage : p.image}
                     alt={p.name}
+                    loading="lazy"
+                    decoding="async"
                     className={
                       hasCutout
                         ? 'h-48 w-auto object-contain drop-shadow-[0_18px_22px_rgba(26,18,16,0.16)] transition-transform duration-500 group-hover:scale-105'
@@ -203,8 +206,8 @@ export default function Products({ onNavigate, onOpenProduct }) {
                   <div className="mt-6 grid grid-cols-2 gap-2.5">
                     <button
                       type="button"
-                      onClick={() => onOpenProduct(p.id)}
-                      className="btn-outline whitespace-nowrap px-3.5 py-2.5 text-xs"
+                      onClick={() => setSelectedProductId(p.id)}
+                      className="btn-outline min-h-[44px] whitespace-nowrap px-3.5 py-2.5 text-xs"
                     >
                       Detail
                       <ArrowRight className="h-3.5 w-3.5 shrink-0" />
@@ -213,7 +216,7 @@ export default function Products({ onNavigate, onOpenProduct }) {
                       href={waHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="btn-primary whitespace-nowrap px-3.5 py-2.5 text-xs"
+                      className="btn-primary min-h-[44px] whitespace-nowrap px-3.5 py-2.5 text-xs"
                     >
                       <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
                       Pesan WA
@@ -232,8 +235,14 @@ export default function Products({ onNavigate, onOpenProduct }) {
         primaryTarget="tutorial"
         secondaryLabel="Lihat Toko"
         secondaryTarget="toko"
-        onNavigate={onNavigate}
       />
+
+      {selectedProduct && (
+        <ProductDetailModal
+          product={selectedProduct}
+          onClose={() => setSelectedProductId(null)}
+        />
+      )}
     </div>
   )
 }

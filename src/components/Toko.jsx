@@ -9,7 +9,7 @@ const ORDER_STEPS = [
   { num: '03', title: 'Dikirim ke Rumah', desc: 'Pesanan dikemas rapi, tersegel aman, dan dikirim ke alamat Bunda.' },
 ]
 
-export default function Toko({ onNavigate }) {
+export default function Toko() {
   return (
     <div className="animate-page-fade bg-white pb-14">
       <PageBanner
@@ -42,19 +42,43 @@ export default function Toko({ onNavigate }) {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span
-                    className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
-                      store.featured
-                        ? 'bg-mamuri text-white'
-                        : 'bg-neutral-100 text-ink'
-                    }`}
-                  >
-                    {store.featured ? (
-                      <WhatsAppIcon className="h-5 w-5" />
-                    ) : (
-                      <ShoppingBag className="h-5 w-5" />
-                    )}
-                  </span>
+                  {store.logo ? (
+                    <span
+                      className={`flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl ${
+                        store.id === 'shopee'
+                          ? 'shadow-xs'
+                          : 'border border-neutral-200/80 bg-white p-1.5 shadow-xs'
+                      }`}
+                    >
+                      <img
+                        src={store.logo}
+                        alt={`Logo ${store.name}`}
+                        width={48}
+                        height={48}
+                        loading="lazy"
+                        decoding="async"
+                        className={
+                          store.id === 'shopee'
+                            ? 'h-full w-full object-cover'
+                            : 'h-full w-full object-contain'
+                        }
+                      />
+                    </span>
+                  ) : (
+                    <span
+                      className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
+                        store.featured
+                          ? 'bg-mamuri text-white'
+                          : 'bg-neutral-100 text-ink'
+                      }`}
+                    >
+                      {store.featured ? (
+                        <WhatsAppIcon className="h-5 w-5" />
+                      ) : (
+                        <ShoppingBag className="h-5 w-5" />
+                      )}
+                    </span>
+                  )}
                   <span className="text-xs font-semibold text-ink-soft">{store.tag}</span>
                 </div>
 
@@ -69,7 +93,7 @@ export default function Toko({ onNavigate }) {
                   href={store.href}
                   target="_blank"
                   rel="noreferrer"
-                  className={store.featured ? 'btn-primary w-full py-3 text-sm' : 'btn-outline w-full py-3 text-sm'}
+                  className={store.featured ? 'btn-primary min-h-[46px] w-full py-3 text-sm' : 'btn-outline min-h-[46px] w-full py-3 text-sm'}
                 >
                   <span>{store.cta}</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -86,7 +110,6 @@ export default function Toko({ onNavigate }) {
         primaryTarget="kontak"
         secondaryLabel="Kembali ke Beranda"
         secondaryTarget="beranda"
-        onNavigate={onNavigate}
       />
     </div>
   )

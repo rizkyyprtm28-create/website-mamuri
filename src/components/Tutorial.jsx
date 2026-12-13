@@ -1,9 +1,23 @@
+import { useEffect, useState } from 'react'
 import { Clock, Scale } from 'lucide-react'
 import { NextStepBar, PageBanner } from './PageHeader'
-import { TUTORIALS } from '../data'
+import { PRODUCTS, TUTORIALS } from '../data'
+import { ProductDetailModal } from './Products'
 
-export default function Tutorial({ activeTutorialId, onSelectTutorial, onOpenProduct, onNavigate }) {
+export default function Tutorial() {
+  const [activeTutorialId, setActiveTutorialId] = useState(TUTORIALS[0].id)
+  const [selectedProductId, setSelectedProductId] = useState(null)
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const tab = params.get('tab')
+    if (tab && TUTORIALS.some((t) => t.id === tab)) {
+      setActiveTutorialId(tab)
+    }
+  }, [])
+
   const active = TUTORIALS.find((t) => t.id === activeTutorialId) || TUTORIALS[0]
+  const selectedProduct = PRODUCTS.find((p) => p.id === selectedProductId)
   const isGreen = active.theme === 'green'
 
   return (
@@ -23,7 +37,7 @@ export default function Tutorial({ activeTutorialId, onSelectTutorial, onOpenPro
               <button
                 key={tut.id}
                 type="button"
-                onClick={() => onSelectTutorial(tut.id)}
+                onClick={() => setActiveTutorialId(tut.id)}
                 className={`min-h-[44px] rounded-2xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-colors duration-200 sm:rounded-full sm:px-4 sm:text-sm ${
                   isSelected
                     ? greenTab
@@ -55,6 +69,7 @@ export default function Tutorial({ activeTutorialId, onSelectTutorial, onOpenPro
               <img
                 src={active.image}
                 alt={active.productName}
+                decoding="async"
                 className={
                   active.isCutout
                     ? 'h-52 w-auto object-contain drop-shadow-[0_18px_22px_rgba(24,18,16,0.16)]'
@@ -64,23 +79,23 @@ export default function Tutorial({ activeTutorialId, onSelectTutorial, onOpenPro
             </div>
 
             <dl className="mt-5 divide-y divide-neutral-100 border-y border-neutral-100 text-sm">
-              <div className="flex items-center justify-between py-3">
-                <dt className="inline-flex items-center gap-2 text-ink-soft">
+              <div className="flex items-start justify-between gap-3 py-3">
+                <dt className="inline-flex shrink-0 items-center gap-2 text-ink-soft">
                   <Scale className="h-4 w-4 text-mamuri" /> Takaran
                 </dt>
-                <dd className="font-semibold text-ink">{active.ratio}</dd>
+                <dd className="text-right font-semibold text-ink">{active.ratio}</dd>
               </div>
-              <div className="flex items-center justify-between py-3">
-                <dt className="inline-flex items-center gap-2 text-ink-soft">
+              <div className="flex items-start justify-between gap-3 py-3">
+                <dt className="inline-flex shrink-0 items-center gap-2 text-ink-soft">
                   <Clock className="h-4 w-4 text-mamuri" /> Estimasi
                 </dt>
-                <dd className="font-semibold text-ink">{active.time}</dd>
+                <dd className="text-right font-semibold text-ink">{active.time}</dd>
               </div>
             </dl>
 
             <button
               type="button"
-              onClick={() => onOpenProduct(active.productId)}
+              onClick={() => setSelectedProductId(active.productId)}
               className="btn-outline mt-4 min-h-[44px] w-full py-2.5 text-sm"
             >
               Lihat detail produk →
@@ -125,8 +140,14 @@ export default function Tutorial({ activeTutorialId, onSelectTutorial, onOpenPro
         primaryTarget="dapur"
         secondaryLabel="Pesan Produk"
         secondaryTarget="toko"
-        onNavigate={onNavigate}
       />
+
+      {selectedProduct && (
+        <ProductDetailModal
+          product={selectedProduct}
+          onClose={() => setSelectedProductId(null)}
+        />
+      )}
     </div>
   )
 }

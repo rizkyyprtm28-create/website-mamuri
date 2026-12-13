@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowRight, Check, Clock, Utensils, X } from 'lucide-react'
+import { ArrowRight, Check, Clock, ExternalLink, Utensils, X } from 'lucide-react'
 import SmartImage from './SmartImage'
 import { NextStepBar, PageBanner } from './PageHeader'
+import { loadRecipes } from '../utils/recipeStore'
+import { getPagePath } from '../utils/routes'
 
 const FILTERS = ['Semua', 'Sarapan', 'Makan Siang', 'Makan Malam', 'Lauk & Camilan']
 
-function RecipeModal({ recipe, onClose, onNavigate }) {
+function RecipeModal({ recipe, onClose }) {
   const [checked, setChecked] = useState({})
 
   useEffect(() => {
@@ -110,23 +112,21 @@ function RecipeModal({ recipe, onClose, onNavigate }) {
               </ol>
 
               <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose()
-                    onNavigate('toko')
-                  }}
+                <a
+                  href={getPagePath('toko')}
+                  onClick={onClose}
                   className="btn-primary min-h-[46px] flex-1 py-2.5 text-sm"
                 >
                   Pesan Bumbunya
-                </button>
-                <button
-                  type="button"
+                </a>
+                <a
+                  href={`/dapur/${recipe.id}`}
                   onClick={onClose}
                   className="btn-outline min-h-[46px] flex-1 py-2.5 text-sm"
                 >
-                  Tutup Resep
-                </button>
+                  <ExternalLink className="h-4 w-4" />
+                  Buka Halaman
+                </a>
               </div>
             </div>
           </div>
@@ -137,9 +137,14 @@ function RecipeModal({ recipe, onClose, onNavigate }) {
   )
 }
 
-export default function Dapur({ recipes = [], onNavigate }) {
+export default function Dapur({ initialRecipes = [] }) {
+  const [recipes, setRecipes] = useState(initialRecipes)
   const [filter, setFilter] = useState('Semua')
   const [selectedRecipe, setSelectedRecipe] = useState(null)
+
+  useEffect(() => {
+    setRecipes(loadRecipes())
+  }, [])
 
   const list = filter === 'Semua' ? recipes : recipes.filter((r) => r.category === filter)
 
@@ -199,13 +204,31 @@ export default function Dapur({ recipes = [], onNavigate }) {
                     {r.productName} · {r.category}
                   </p>
                   <h2 className="mt-1.5 text-lg font-bold tracking-[-0.015em] text-ink transition-colors group-hover:text-mamuri">
-                    {r.title}
+                    <a
+                      href={`/dapur/${r.id}`}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        setSelectedRecipe(r)
+                      }}
+                      className="focus:outline-none"
+                    >
+                      {r.title}
+                    </a>
                   </h2>
                   <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink-soft">{r.summary}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors group-hover:text-mamuri">
-                    Lihat Resep
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
+                  <div className="mt-4 flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors group-hover:text-mamuri">
+                      Lihat Resep
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                    <a
+                      href={`/dapur/${r.id}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-xs font-medium text-ink-soft underline-offset-4 hover:text-mamuri hover:underline"
+                    >
+                      Halaman Penuh
+                    </a>
+                  </div>
                 </div>
               </article>
             )
@@ -219,14 +242,12 @@ export default function Dapur({ recipes = [], onNavigate }) {
         primaryTarget="toko"
         secondaryLabel="Lihat Produk"
         secondaryTarget="produk"
-        onNavigate={onNavigate}
       />
 
       {selectedRecipe && (
         <RecipeModal
           recipe={selectedRecipe}
           onClose={() => setSelectedRecipe(null)}
-          onNavigate={onNavigate}
         />
       )}
     </div>

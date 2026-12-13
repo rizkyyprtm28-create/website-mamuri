@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro'
+import AdminCms from '../components/AdminCms.jsx'
+import recipes from '../data/recipes.json'
+---
+
+<Layout
+  title="Kelola Resep — Admin Mamuri"
+  description="Panel pengelolaan resep Dapur Mamuri."
+  minimal={true}
+>
+  <AdminCms client:load initialRecipes={recipes} />
+</Layout>

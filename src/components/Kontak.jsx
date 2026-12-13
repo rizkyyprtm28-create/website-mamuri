@@ -150,7 +150,7 @@ export default function Kontak() {
                       value={form.name}
                       onChange={handleChange}
                       placeholder="Contoh: Ibu Rina"
-                      className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-neutral-400 focus:border-mamuri focus:outline-none"
+                      className="mt-1.5 min-h-[46px] w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-base text-ink placeholder:text-neutral-400 focus:border-mamuri focus:outline-none sm:text-sm"
                     />
                   </div>
                   <div>
@@ -165,7 +165,7 @@ export default function Kontak() {
                       value={form.phone}
                       onChange={handleChange}
                       placeholder="08xx-xxxx-xxxx"
-                      className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-neutral-400 focus:border-mamuri focus:outline-none"
+                      className="mt-1.5 min-h-[46px] w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-base text-ink placeholder:text-neutral-400 focus:border-mamuri focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
@@ -179,7 +179,7 @@ export default function Kontak() {
                     name="topic"
                     value={form.topic}
                     onChange={handleChange}
-                    className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm text-ink focus:border-mamuri focus:outline-none"
+                    className="mt-1.5 min-h-[46px] w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-base text-ink focus:border-mamuri focus:outline-none sm:text-sm"
                   >
                     <option value="Tanya Produk & Varian">Tanya Bumbu Ajaib Merah / Hijau</option>
                     <option value="Pesan Bumbu Marinasi & Tepung Crispy">Pesan Bumbu Marinasi / Tepung Crispy</option>
@@ -200,11 +200,11 @@ export default function Kontak() {
                     value={form.message}
                     onChange={handleChange}
                     placeholder="Tulis pertanyaan atau pesanan Bunda di sini..."
-                    className="mt-1.5 w-full resize-none rounded-xl border border-neutral-200 bg-white p-4 text-sm text-ink placeholder:text-neutral-400 focus:border-mamuri focus:outline-none"
+                    className="mt-1.5 w-full resize-none rounded-xl border border-neutral-200 bg-white p-4 text-base text-ink placeholder:text-neutral-400 focus:border-mamuri focus:outline-none sm:text-sm"
                   />
                 </div>
 
-                <button type="submit" className="btn-primary w-full py-3 text-sm sm:w-auto sm:px-7">
+                <button type="submit" className="btn-primary min-h-[46px] w-full py-3 text-sm sm:w-auto sm:px-7">
                   Kirim Pesan
                   <Send className="h-4 w-4" />
                 </button>

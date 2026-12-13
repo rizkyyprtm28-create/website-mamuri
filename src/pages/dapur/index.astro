@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import Dapur from '../../components/Dapur.jsx'
+import recipes from '../../data/recipes.json'
+---
+
+<Layout
+  title="Dapur Mamuri — Inspirasi Resep Masakan Harian Praktis"
+  description="Kumpulan resep praktis untuk sarapan, makan siang, makan malam, dan lauk keluarga menggunakan bumbu serbaguna Mamuri."
+  activePage="dapur"
+>
+  <Dapur client:load initialRecipes={recipes} />
+</Layout>

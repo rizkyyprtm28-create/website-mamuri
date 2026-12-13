@@ -30,11 +30,12 @@ export async function sha256Hex(text) {
 
 export async function verifyAdminCredentials(username, password) {
   if (username.trim().toLowerCase() !== ADMIN_USERNAME) return false
-  const envPass = import.meta.env.VITE_ADMIN_PASSCODE
+  const envPass = import.meta.env.PUBLIC_ADMIN_PASSCODE || import.meta.env.VITE_ADMIN_PASSCODE
   if (envPass) {
     return password === envPass
   }
-  const storedHash = localStorage.getItem(CUSTOM_HASH_KEY) || DEFAULT_PASS_HASH
+  const storedHash =
+    (typeof window !== 'undefined' && localStorage.getItem(CUSTOM_HASH_KEY)) || DEFAULT_PASS_HASH
   const candidateHash = await sha256Hex(password)
   return candidateHash === storedHash
 }
@@ -46,15 +47,19 @@ export async function updateAdminPasscode(currentPassword, newPassword) {
     return { ok: false, error: 'Kata sandi baru minimal 6 karakter.' }
   }
   const nextHash = await sha256Hex(newPassword)
-  localStorage.setItem(CUSTOM_HASH_KEY, nextHash)
+  if (typeof window !== 'undefined') {
+    localStorage.setItem(CUSTOM_HASH_KEY, nextHash)
+  }
   return { ok: true }
 }
 
 export function isAdminAuthenticated() {
+  if (typeof window === 'undefined') return false
   return sessionStorage.getItem(AUTH_SESSION_KEY) === 'active'
 }
 
 export function setAdminAuthenticated(active) {
+  if (typeof window === 'undefined') return
   if (active) {
     sessionStorage.setItem(AUTH_SESSION_KEY, 'active')
   } else {
@@ -63,6 +68,7 @@ export function setAdminAuthenticated(active) {
 }
 
 export function loadRecipes() {
+  if (typeof window === 'undefined') return DEFAULT_RECIPES
   try {
     const raw = localStorage.getItem(RECIPES_STORAGE_KEY)
     if (!raw) return DEFAULT_RECIPES
@@ -75,6 +81,7 @@ export function loadRecipes() {
 }
 
 export function saveRecipes(recipes) {
+  if (typeof window === 'undefined') return { ok: false, error: 'Browser tidak tersedia.' }
   try {
     localStorage.setItem(RECIPES_STORAGE_KEY, JSON.stringify(recipes))
     return { ok: true }
@@ -87,7 +94,9 @@ export function saveRecipes(recipes) {
 }
 
 export function resetDefaultRecipes() {
-  localStorage.removeItem(RECIPES_STORAGE_KEY)
+  if (typeof window !== 'undefined') {
+    localStorage.removeItem(RECIPES_STORAGE_KEY)
+  }
   return DEFAULT_RECIPES
 }
 

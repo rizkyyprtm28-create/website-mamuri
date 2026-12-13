@@ -1,0 +1,117 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import Navbar from '../components/Navbar.astro'
+import Footer from '../components/Footer.jsx'
+import FloatingWhatsApp from '../components/FloatingWhatsApp.jsx'
+import '../index.css'
+
+const {
+  title = 'Mamuri — Masak Mudah Setiap Hari',
+  description = 'Mamuri menghadirkan Bumbu Ajaib MSG & Non-MSG, Bumbu Marinasi, dan Tepung Crispy untuk masakan rumahan praktis dan lezat setiap hari.',
+  ogImage = '/images/og-mamuri.jpg',
+  activePage = 'beranda',
+  preloadHero = false,
+  minimal = false,
+  jsonLd = null,
+} = Astro.props
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Mamuri — Bumbu Ajaib Serbaguna MSG & Non-MSG Bersertifikat Halal"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="/images/logo-mamuri.png" type="image/png" />
+    {
+      preloadHero && (
+        <link
+          rel="preload"
+          as="image"
+          href="/images/jar-msg.webp"
+          type="image/webp"
+          fetchpriority="high"
+        />
+      )
+    }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    {
+      jsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      )
+    }
+    <ClientRouter />
+  </head>
+  <body class="bg-white text-ink">
+    {
+      minimal ? (
+        <slot />
+      ) : (
+        <div class="flex min-h-screen flex-col bg-white text-ink">
+          <Navbar activePage={activePage} />
+          <main class="flex-1">
+            <slot />
+          </main>
+          <Footer />
+          <FloatingWhatsApp />
+        </div>
+      )
+    }
+
+    {
+      !minimal && (
+        <script is:inline>
+          document.addEventListener('astro:page-load', () => {
+            const el = document.getElementById('mamuri-secret-admin-trigger')
+            if (!el || el.dataset.bound === '1') return
+            el.dataset.bound = '1'
+            let count = 0
+            let last = 0
+            el.addEventListener('click', () => {
+              const now = Date.now()
+              if (now - last > 1500) {
+                count = 1
+              } else {
+                count += 1
+              }
+              last = now
+              if (count >= 5) {
+                count = 0
+                window.location.assign('/kelola-mamuri')
+              }
+            })
+          })
+        </script>
+      )
+    }
+  </body>
+</html>

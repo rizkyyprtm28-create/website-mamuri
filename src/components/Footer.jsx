@@ -1,40 +1,27 @@
-import { useRef } from 'react'
 import { Crown, Mail, MapPin } from 'lucide-react'
 import { InstagramIcon, TikTokIcon, WhatsAppIcon, YouTubeIcon } from './SocialIcons'
 import { BRAND_ASSETS, CONTACT_INFO, MEMBER_AREA, NAV_ITEMS } from '../data'
-import { ADMIN_ROUTE_ID } from '../utils/recipeStore'
+import { getPagePath } from '../utils/routes'
 
-export default function Footer({ onNavigate }) {
-  const secretTapRef = useRef({ count: 0, last: 0 })
-
-  // Completely invisible 5-tap shortcut on copyright line for admin convenience
-  const handleSecretTap = () => {
-    const now = Date.now()
-    if (now - secretTapRef.current.last > 1500) {
-      secretTapRef.current = { count: 1, last: now }
-    } else {
-      secretTapRef.current = { count: secretTapRef.current.count + 1, last: now }
-    }
-    if (secretTapRef.current.count >= 5) {
-      secretTapRef.current = { count: 0, last: 0 }
-      onNavigate(ADMIN_ROUTE_ID)
-    }
-  }
+export default function Footer() {
   return (
     <footer className="border-t border-neutral-200/80 bg-[#FAFAFA] text-ink">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
-          <button
-            type="button"
-            onClick={() => onNavigate('beranda')}
+          <a
+            href={getPagePath('beranda')}
             className="flex h-12 items-center overflow-hidden focus:outline-none"
           >
             <img
               src={BRAND_ASSETS.logo}
               alt="Logo Mamuri"
+              width={160}
+              height={96}
+              loading="lazy"
+              decoding="async"
               className="h-24 w-auto object-contain mix-blend-multiply"
             />
-          </button>
+          </a>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-soft">
             Bumbu masak praktis bersertifikat Halal untuk membantu Bunda menyajikan masakan rumahan lezat setiap hari.
           </p>
@@ -47,13 +34,12 @@ export default function Footer({ onNavigate }) {
           <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-ink">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
-                <button
-                  type="button"
-                  onClick={() => onNavigate(item.id)}
+                <a
+                  href={getPagePath(item.id)}
                   className="inline-flex min-h-[40px] items-center py-1 transition-colors hover:text-mamuri"
                 >
                   {item.label}
-                </button>
+                </a>
               </li>
             ))}
             <li className="col-span-2">
@@ -125,7 +111,7 @@ export default function Footer({ onNavigate }) {
 
       {/* Extra bottom clearance on mobile so floating Chat WA button never covers copyright */}
       <div
-        onClick={handleSecretTap}
+        id="mamuri-secret-admin-trigger"
         className="select-none border-t border-neutral-200/70 pt-5 pb-20 text-center text-xs text-ink-soft sm:py-5"
       >
         © {new Date().getFullYear()} Mamuri · Masak Mudah Setiap Hari.
